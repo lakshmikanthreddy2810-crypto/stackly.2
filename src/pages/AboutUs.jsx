@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { useLanguage } from "../LanguageContext";
 import aboutUsHero from "../assets/aboutushero.mp4";
 import ourMissionImg from "../assets/ourmission.jpg";
 import whatWeThinkImg from "../assets/whatwethink.webp";
@@ -10,6 +11,7 @@ import Header from "../Header";
 import Footer from "../Footer";
 
 export default function AboutUs({ darkTheme, setDarkTheme }) {
+  const { t } = useLanguage();
   useEffect(() => {
     AOS.init({ duration: 1000, once: false });
   }, []);
@@ -29,25 +31,25 @@ export default function AboutUs({ darkTheme, setDarkTheme }) {
         />
         <div className="absolute inset-0 bg-black bg-opacity-60 z-10"></div>
         <div className="relative z-20 flex flex-col items-center justify-center text-center w-full px-4">
-          <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-2 drop-shadow-lg" style={{color:'#a259c6'}}>About us</h1>
-          <p className="text-lg md:text-xl text-white mb-2 max-w-2xl mx-auto drop-shadow-md" style={{color:'#ffb347'}}>Your Digital Growth Partners</p>
+          <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-2 drop-shadow-lg" style={{color:'#a259c6'}}>{t('aboutUs')}</h1>
+          <p className="text-lg md:text-xl text-white mb-2 max-w-2xl mx-auto drop-shadow-md" style={{color:'#ffb347'}}>{t('aboutUsSubtitle')}</p>
           <p className="text-base md:text-lg text-white max-w-2xl mx-auto drop-shadow-md">
-            We help brands thrive online with creative digital marketing, data-driven strategies, and measurable results. From SEO and social media to PPC and web design, we empower your business to grow in the digital age.
+            {t('aboutUsDescription')}
           </p>
         </div>
       </section>
 
       {/* Our Growth Through Years Section (inline, matches image) */}
   <section className={`w-full py-20 flex flex-col items-center ${darkTheme ? 'bg-black' : 'bg-white'}`} data-aos="fade-up">
-        <h2 className="text-3xl md:text-4xl font-extrabold mb-12 tracking-wide" style={{color:'#a259c6'}}>Our Growth Through Years</h2>
+        <h2 className="text-3xl md:text-4xl font-extrabold mb-12 tracking-wide" style={{color:'#a259c6'}}>{t('ourGrowthThroughYears')}</h2>
         <div className="w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 px-4">
           {[
-            { year: "2018", color: "from-purple-500 to-pink-400", title: "Started Our Journey", desc: "Launched as a boutique agency<br/>for local businesses." },
-            { year: "2019", color: "from-purple-500 to-pink-400", title: "First SEO Success", desc: "Achieved top Google rankings<br/>and 200% organic growth." },
-            { year: "2020", color: "from-purple-500 to-pink-400", title: "Social Media Expansion", desc: "Added social media marketing<br/>and boosted engagement." },
-            { year: "2021", color: "from-purple-500 to-pink-400", title: "Data-Driven Results", desc: "Adopted analytics and automation<br/>for measurable ROI." },
-            { year: "2022", color: "from-purple-500 to-pink-400", title: "Award-Winning Campaigns", desc: "Won awards for creative PPC<br/>and content marketing." },
-            { year: "2023", color: "from-purple-500 to-pink-400", title: "Full-Service Agency", desc: "Became a full-service partner<br/>for web, SEO, PPC, social." },
+            { year: "2018", color: "from-purple-500 to-pink-400", title: t('growth2018Title'), desc: t('growth2018Desc') },
+            { year: "2019", color: "from-purple-500 to-pink-400", title: t('growth2019Title'), desc: t('growth2019Desc') },
+            { year: "2020", color: "from-purple-500 to-pink-400", title: t('growth2020Title'), desc: t('growth2020Desc') },
+            { year: "2021", color: "from-purple-500 to-pink-400", title: t('growth2021Title'), desc: t('growth2021Desc') },
+            { year: "2022", color: "from-purple-500 to-pink-400", title: t('growth2022Title'), desc: t('growth2022Desc') },
+            { year: "2023", color: "from-purple-500 to-pink-400", title: t('growth2023Title'), desc: t('growth2023Desc') },
           ].map((item, i) => (
             <div
               key={i}
@@ -78,19 +80,19 @@ export default function AboutUs({ darkTheme, setDarkTheme }) {
           {/* Right: Vision & Mission Cards */}
           <div className="flex-1 flex flex-col gap-8 min-w-[260px] max-w-md" data-aos="fade-left">
             <div className={`rounded-[2.5rem] shadow-xl p-8 flex flex-col items-center text-center ${darkTheme ? 'bg-black' : 'bg-white'}`}>
-              <h3 className="text-2xl font-bold mb-3" style={{color:'#a259c6'}}>Our Vision</h3>
-              <p className={`${darkTheme ? 'text-white' : 'text-gray-700'} text-justify text-base`}>To empower businesses of all sizes to thrive in the digital world by delivering innovative, data-driven marketing solutions that inspire growth and lasting impact.</p>
+              <h3 className="text-2xl font-bold mb-3" style={{color:'#a259c6'}}>{t('ourVision')}</h3>
+              <p className={`${darkTheme ? 'text-white' : 'text-gray-700'} text-justify text-base`}>{t('ourVisionText')}</p>
             </div>
             <div className={`rounded-[2.5rem] shadow-xl p-8 flex flex-col items-center text-center ${darkTheme ? 'bg-black' : 'bg-white'}`}>
-              <h3 className="text-2xl font-bold mb-3" style={{color:'#a259c6'}}>Our Mission</h3>
-              <p className={`${darkTheme ? 'text-white' : 'text-gray-700'} text-justify text-base`}>To partner with our clients on their digital journey, providing expert guidance, creative strategies, and measurable results that drive their business forward.</p>
+              <h3 className="text-2xl font-bold mb-3" style={{color:'#a259c6'}}>{t('ourMission')}</h3>
+              <p className={`${darkTheme ? 'text-white' : 'text-gray-700'} text-justify text-base`}>{t('ourMissionText')}</p>
             </div>
           </div>
         </div>
       </section>
       {/* What Makes Us Unique Section (moved and themed) */}
   <section className={`w-full py-16 flex flex-col items-center ${darkTheme ? 'bg-black' : 'bg-[#f7f7f7]'}`} data-aos="fade-up">
-        <h2 className="text-3xl md:text-4xl font-extrabold mb-12 tracking-wide text-[#a259c6]">What Makes Us Unique</h2>
+        <h2 className="text-3xl md:text-4xl font-extrabold mb-12 tracking-wide text-[#a259c6]">{t('whatMakesUsUnique')}</h2>
         <div className="w-full max-w-6xl flex flex-col md:flex-row gap-10 items-center justify-between px-4">
           {/* Left: Unique Image */}
           <div className="flex-1 flex items-center justify-center mb-8 md:mb-0" data-aos="zoom-in">
@@ -101,22 +103,22 @@ export default function AboutUs({ darkTheme, setDarkTheme }) {
           {/* Right: Cards in 3 rows, 2 columns */}
           <div className="flex-1 grid grid-cols-2 grid-rows-3 gap-6 min-w-[320px] max-w-xl" data-aos="fade-left">
             <div className="rounded-2xl shadow-xl p-8 flex flex-col items-start min-h-[110px] bg-white border-l-8 border-[#a259c6]">
-              <h3 className="font-bold text-lg text-[#232136]">Integrated Digital Solutions</h3>
+              <h3 className="font-bold text-lg text-[#232136]">{t('uniqueFeature1')}</h3>
             </div>
             <div className="rounded-2xl shadow-xl p-8 flex flex-col items-start min-h-[110px] bg-white border-l-8 border-[#a259c6]">
-              <h3 className="font-bold text-lg text-[#232136]">Data-Driven Personalization</h3>
+              <h3 className="font-bold text-lg text-[#232136]">{t('uniqueFeature2')}</h3>
             </div>
             <div className="rounded-2xl shadow-xl p-8 flex flex-col items-start min-h-[110px] bg-white border-l-8 border-[#a259c6]">
-              <h3 className="font-bold text-lg text-[#232136]">Expert-Led Innovation</h3>
+              <h3 className="font-bold text-lg text-[#232136]">{t('uniqueFeature3')}</h3>
             </div>
             <div className="rounded-2xl shadow-xl p-8 flex flex-col items-start min-h-[110px] bg-white border-l-8 border-[#a259c6]">
-              <h3 className="font-bold text-lg text-[#232136]">Transparent Communication</h3>
+              <h3 className="font-bold text-lg text-[#232136]">{t('uniqueFeature4')}</h3>
             </div>
             <div className="rounded-2xl shadow-xl p-8 flex flex-col items-start min-h-[110px] bg-white border-l-8 border-[#a259c6]">
-              <h3 className="font-bold text-lg text-[#232136]">Client Collaboration</h3>
+              <h3 className="font-bold text-lg text-[#232136]">{t('uniqueFeature5')}</h3>
             </div>
             <div className="rounded-2xl shadow-xl p-8 flex flex-col items-start min-h-[110px] bg-white border-l-8 border-[#a259c6]">
-              <h3 className="font-bold text-lg text-[#232136]">Continuous Growth</h3>
+              <h3 className="font-bold text-lg text-[#232136]">{t('uniqueFeature6')}</h3>
             </div>
           </div>
         </div>
@@ -126,19 +128,19 @@ export default function AboutUs({ darkTheme, setDarkTheme }) {
         <div className="w-full max-w-6xl flex flex-col md:flex-row gap-10 items-center justify-between">
           {/* Left: Content */}
           <div className="flex-1 min-w-0 flex flex-col items-start justify-center pr-0 md:pr-8" data-aos="fade-right">
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-4" style={{color:'white'}}>What We Think</h2>
+            <h2 className="text-4xl md:text-5xl font-extrabold mb-4" style={{color:'white'}}>{t('whatWeThink')}</h2>
             <div className="space-y-5 w-full">
               <div className="rounded-2xl bg-[#232136] bg-opacity-90 text-white p-6 border-l-4 border-[#a259c6] shadow-md">
-                <h3 className="font-bold text-lg mb-1">Holistic Approach</h3>
-                <p className="text-sm text-justify">We address the complete business journey not just campaigns, but the root of digital growth through integrated, comprehensive marketing solutions.</p>
+                <h3 className="font-bold text-lg mb-1">{t('thinkFeature1Title')}</h3>
+                <p className="text-sm text-justify">{t('thinkFeature1Text')}</p>
               </div>
               <div className="rounded-2xl bg-[#232136] bg-opacity-90 text-white p-6 border-l-4 border-[#a259c6] shadow-md">
-                <h3 className="font-bold text-lg mb-1">Personalized Care</h3>
-                <p className="text-sm text-justify">Every brand is unique. We believe digital marketing solutions should be tailored to your goals, audience, and industry for maximum results.</p>
+                <h3 className="font-bold text-lg mb-1">{t('thinkFeature2Title')}</h3>
+                <p className="text-sm text-justify">{t('thinkFeature2Text')}</p>
               </div>
               <div className="rounded-2xl bg-[#232136] bg-opacity-90 text-white p-6 border-l-4 border-[#53295a] shadow-md">
-                <h3 className="font-bold text-lg mb-1">Evidence-Based Practice</h3>
-                <p className="text-smt text-justify">We combine creative strategy with proven analytics and the latest technology to deliver measurable, sustainable growth for your business.</p>
+                <h3 className="font-bold text-lg mb-1">{t('thinkFeature3Title')}</h3>
+                <p className="text-smt text-justify">{t('thinkFeature3Text')}</p>
               </div>
             </div>
           </div>
@@ -152,7 +154,7 @@ export default function AboutUs({ darkTheme, setDarkTheme }) {
        
       {/* Our Values Section */}
   <section className={`w-full py-16 flex flex-col items-center ${darkTheme ? 'bg-black' : 'bg-white'}`} data-aos="fade-up">
-  <h2 className="text-3xl md:text-4xl font-extrabold mb-12 tracking-wide text-[#a259c6]">Our Values</h2>
+  <h2 className="text-3xl md:text-4xl font-extrabold mb-12 tracking-wide text-[#a259c6]">{t('ourValues')}</h2>
   <div className="w-full max-w-6xl flex flex-col md:flex-row items-center justify-between px-4 gap-10">
           {/* Left: Diamond Cards */}
           <div className="flex-1 flex flex-col items-center" data-aos="fade-right">
@@ -161,16 +163,16 @@ export default function AboutUs({ darkTheme, setDarkTheme }) {
               <div className="relative flex flex-col items-center">
                 <div className={`transform rotate-45 w-40 h-40 border-2 border-[#a259c6] flex flex-col items-center justify-center shadow-xl ${darkTheme ? 'bg-black' : 'bg-white'}`}> 
                   <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-3xl font-bold text-[#a259c6]">1</span>
-                  <span className={`transform -rotate-45 font-bold text-lg ${darkTheme ? 'text-white' : 'text-[#232136]'}`}>Transparency</span>
-                  <span className={`transform -rotate-45 text-xs text-center mt-2 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Open, honest reporting on every campaign.</span>
+                  <span className={`transform -rotate-45 font-bold text-lg ${darkTheme ? 'text-white' : 'text-[#232136]'}`}>{t('value1Title')}</span>
+                  <span className={`transform -rotate-45 text-xs text-center mt-2 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('value1Desc')}</span>
                 </div>
               </div>
               {/* Card 2 */}
               <div className="relative flex flex-col items-center">
                 <div className={`transform rotate-45 w-40 h-40 border-2 border-[#a259c6] flex flex-col items-center justify-center shadow-xl ${darkTheme ? 'bg-black' : 'bg-white'}`}> 
                   <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-3xl font-bold text-[#a259c6]">2</span>
-                  <span className={`transform -rotate-45 font-bold text-lg ${darkTheme ? 'text-white' : 'text-[#232136]'}`}>Innovation</span>
-                  <span className={`transform -rotate-45 text-xs text-center mt-2 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Creative, data-driven digital strategies.</span>
+                  <span className={`transform -rotate-45 font-bold text-lg ${darkTheme ? 'text-white' : 'text-[#232136]'}`}>{t('value2Title')}</span>
+                  <span className={`transform -rotate-45 text-xs text-center mt-2 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('value2Desc')}</span>
                 </div>
               </div>
             </div>
@@ -179,8 +181,8 @@ export default function AboutUs({ darkTheme, setDarkTheme }) {
               <div className="relative flex flex-col items-center">
                 <div className={`transform rotate-45 w-40 h-40 border-2 border-[#a259c6] flex flex-col items-center justify-center shadow-xl ${darkTheme ? 'bg-black' : 'bg-white'}`}> 
                   <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-3xl font-bold text-[#a259c6]">3</span>
-                  <span className={`transform -rotate-45 font-bold text-lg ${darkTheme ? 'text-white' : 'text-[#232136]'}`}>Collaboration</span>
-                  <span className={`transform -rotate-45 text-xs text-center mt-2 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Working together for your success.</span>
+                  <span className={`transform -rotate-45 font-bold text-lg ${darkTheme ? 'text-white' : 'text-[#232136]'}`}>{t('value3Title')}</span>
+                  <span className={`transform -rotate-45 text-xs text-center mt-2 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('value3Desc')}</span>
                 </div>
               </div>
             </div>
@@ -189,16 +191,16 @@ export default function AboutUs({ darkTheme, setDarkTheme }) {
               <div className="relative flex flex-col items-center">
                 <div className={`transform rotate-45 w-40 h-40 border-2 border-[#a259c6] flex flex-col items-center justify-center shadow-xl ${darkTheme ? 'bg-black' : 'bg-white'}`}> 
                   <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-3xl font-bold text-[#a259c6]">4</span>
-                  <span className={`transform -rotate-45 font-bold text-lg ${darkTheme ? 'text-white' : 'text-[#232136]'}`}>Results</span>
-                  <span className={`transform -rotate-45 text-xs text-center mt-2 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Focused on measurable growth.</span>
+                  <span className={`transform -rotate-45 font-bold text-lg ${darkTheme ? 'text-white' : 'text-[#232136]'}`}>{t('value4Title')}</span>
+                  <span className={`transform -rotate-45 text-xs text-center mt-2 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('value4Desc')}</span>
                 </div>
               </div>
               {/* Card 5 */}
               <div className="relative flex flex-col items-center">
                 <div className={`transform rotate-45 w-40 h-40 border-2 border-[#a259c6] flex flex-col items-center justify-center shadow-xl ${darkTheme ? 'bg-black' : 'bg-white'}`}> 
                   <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-3xl font-bold text-[#a259c6]">5</span>
-                  <span className={`transform -rotate-45 font-bold text-lg ${darkTheme ? 'text-white' : 'text-[#232136]'}`}>Growth</span>
-                  <span className={`transform -rotate-45 text-xs text-center mt-2 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Always learning, always improving.</span>
+                  <span className={`transform -rotate-45 font-bold text-lg ${darkTheme ? 'text-white' : 'text-[#232136]'}`}>{t('value5Title')}</span>
+                  <span className={`transform -rotate-45 text-xs text-center mt-2 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('value5Desc')}</span>
                 </div>
               </div>
             </div>

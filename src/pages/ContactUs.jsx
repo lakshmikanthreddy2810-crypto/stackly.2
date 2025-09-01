@@ -8,8 +8,11 @@ import faqImage from '../assets/faq.jpeg';
 import contact1 from "../assets/contact1.jpg"; // Location image
 import contact2 from "../assets/contact2.jpg"; // Email image
 import contact3 from "../assets/contact3.jpg"; // Phone image
+import { useLanguage } from '../LanguageContext';
 
 const ContactUsHero = ({ darkTheme, setDarkTheme }) => {
+  const { t } = useLanguage();
+  
   useEffect(() => {
     AOS.init({ duration: 1000 });
   }, []);
@@ -35,7 +38,7 @@ const ContactUsHero = ({ darkTheme, setDarkTheme }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.acceptPolicy) {
-      alert('You must accept the Privacy Policy before submitting.');
+      alert(t('privacyPolicyAlert'));
       return;
     }
     console.log('Form Submitted:', formData);
@@ -48,47 +51,47 @@ const ContactUsHero = ({ darkTheme, setDarkTheme }) => {
       acceptPolicy: false
     });
   };
-  const cards = [
+  const cards = (() => [
   {
     img: contact1,
-    title: "Our Location",
-    detail: "123 Main Street, Hyderabad, India"
+    title: t('ourLocation'),
+    detail: t('locationAddress')
   },
   {
     img: contact2,
-    title: "Email Us",
-    detail: "stackly.com"
+    title: t('emailUs'),
+    detail: t('emailAddress')
   },
   {
     img: contact3,
-    title: "Call Us",
-    detail: "+91 98765 43210"
+    title: t('callUs'),
+    detail: t('phoneNumber')
   }
-];
+  ])();
   
 
-  const faqs = [
+  const faqs = (() => [
     {
-      question: 'How soon will I get a reply after submitting the form?',
-      answer: 'We usually respond within 24–48 hours. For urgent queries, please mention it in your subject line.'
+      question: t('faqQuestion1'),
+      answer: t('faqAnswer1')
     },
     {
-      question: 'Do you offer free consultations?',
-      answer: 'Yes, we offer a free 30-minute consultation to discuss your needs and how we can help.'
+      question: t('faqQuestion2'),
+      answer: t('faqAnswer2')
     },
     {
-      question: 'What happens after I submit my message?',
-      answer: 'Our team reviews your message and responds via email or phone based on your preference.'
+      question: t('faqQuestion3'),
+      answer: t('faqAnswer3')
     },
     {
-      question: 'Is my personal information safe?',
-      answer: 'Absolutely. We follow strict data privacy guidelines and never share your details with third parties.'
+      question: t('faqQuestion4'),
+      answer: t('faqAnswer4')
     },
     {
-      question: 'Can I call instead of filling out the form?',
-      answer: 'Yes, you can call us during business hours for immediate assistance. Our contact number is listed on the website.'
+      question: t('faqQuestion5'),
+      answer: t('faqAnswer5')
     }
-  ];
+  ])();
 
   const toggleFAQ = (index) => {
     setActiveIndex(activeIndex === index ? null : index);
@@ -110,11 +113,10 @@ const ContactUsHero = ({ darkTheme, setDarkTheme }) => {
         <div className="absolute top-0 left-0 w-full h-full bg-black bg-opacity-50" />
         <div className="relative z-10 flex flex-col justify-center items-center h-full px-4 text-center text-white">
           <h1 className="text-3xl md:text-5xl font-bold mb-4" data-aos="fade-up">
-            Get in Touch With Us
+            {t('getInTouchTitle')}
           </h1>
           <p className="max-w-2xl text-lg md:text-xl" data-aos="fade-up" data-aos-delay="200">
-            We’d love to hear from you! Whether you have a question or want to
-            discuss a project, our team is ready to help.
+            {t('getInTouchDescription')}
           </p>
         </div>
       </section>
@@ -145,62 +147,62 @@ const ContactUsHero = ({ darkTheme, setDarkTheme }) => {
   <section className={`py-16 w-full ${darkTheme ? 'bg-black' : 'bg-white'}`}> 
         <div className="w-full px-2">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 text-violet-700">
-            Contact Us
+            {t('contactUsTitle')}
           </h2>
 
           {!submitted ? (
             <form onSubmit={handleSubmit} className={`${darkTheme ? 'bg-black text-white' : 'bg-white'} shadow-lg rounded-2xl p-8 space-y-6`}>
               {/* Name */}
               <div>
-                <label className="block text-violet-700 mb-2 font-semibold">Name</label>
+                <label className="block text-violet-700 mb-2 font-semibold">{t('nameLabel')}</label>
                 <input
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  placeholder="Your Name"
+                  placeholder={t('namePlaceholder')}
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-violet-500"
                 />
               </div>
 
               {/* Email */}
               <div>
-                <label className="block text-violet-700 mb-2 font-semibold">Email</label>
+                <label className="block text-violet-700 mb-2 font-semibold">{t('emailLabel')}</label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  placeholder="you@example.com"
+                  placeholder={t('emailPlaceholder')}
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-violet-500"
                 />
               </div>
 
               {/* Subject */}
               <div>
-                <label className="block text-violet-700 mb-2 font-semibold">Subject</label>
+                <label className="block text-violet-700 mb-2 font-semibold">{t('subjectLabel')}</label>
                 <input
                   type="text"
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  placeholder="Subject"
+                  placeholder={t('subjectPlaceholder')}
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-violet-500"
                 />
               </div>
 
               {/* Message */}
               <div>
-                <label className="block text-violet-700 mb-2 font-semibold">Message</label>
+                <label className="block text-violet-700 mb-2 font-semibold">{t('messageLabel')}</label>
                 <textarea
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   required
-                  placeholder="Your message..."
+                  placeholder={t('messagePlaceholder')}
                   rows="5"
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-violet-500"
                 ></textarea>
@@ -217,9 +219,9 @@ const ContactUsHero = ({ darkTheme, setDarkTheme }) => {
                   className="mt-1 mr-2"
                 />
                 <label className={`${darkTheme ? 'text-white' : 'text-black'} text-sm`}>
-                  I accept the{' '}
+                  {t('acceptPolicyText')}{' '}
                   <a href="/privacy-policy" className="text-violet-600 hover:underline" target="_blank" rel="noopener noreferrer">
-                    Privacy Policy
+                    {t('privacyPolicy')}
                   </a>
                 </label>
               </div>
@@ -229,15 +231,15 @@ const ContactUsHero = ({ darkTheme, setDarkTheme }) => {
                 type="submit"
                 className="w-full bg-violet-600 hover:bg-violet-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-300"
               >
-                Send Message
+                {t('sendMessage')}
               </button>
             </form>
           ) : (
             <div className={`shadow-lg rounded-2xl p-8 text-center ${darkTheme ? 'bg-[#232136] text-white' : ''}`}>
               <h3 className="text-2xl font-semibold text-green-600 mb-4">
-                ✅ Submitted Successfully!
+                {t('submittedSuccessfully')}
               </h3>
-              <p className="text-violet-700">Thank you for reaching out. We’ll get back to you soon.</p>
+              <p className="text-violet-700">{t('thankYouMessage')}</p>
             </div>
           )}
         </div>
@@ -254,7 +256,7 @@ const ContactUsHero = ({ darkTheme, setDarkTheme }) => {
           {/* Right FAQ */}
           <div data-aos="fade-left">
             <h2 className="text-3xl md:text-4xl font-bold mb-8 text-violet-700 text-center">
-              Frequently Asked Questions
+              {t('frequentlyAskedQuestions')}
             </h2>
             <div className="space-y-4">
               {faqs.map((faq, index) => (
@@ -282,7 +284,7 @@ const ContactUsHero = ({ darkTheme, setDarkTheme }) => {
   <section className={`w-full py-16 ${darkTheme ? 'bg-black' : 'bg-gray-100'}`}> 
   <div className="w-full px-2">
         <h2 className="text-3xl md:text-4xl text-violet-700 font-bold text-left mb-8">
-          Our Location
+          {t('ourLocationTitle')}
         </h2>
         <div className="w-full h-[500px] rounded-lg overflow-hidden shadow-lg">
           <iframe
@@ -302,16 +304,16 @@ const ContactUsHero = ({ darkTheme, setDarkTheme }) => {
 <section className="bg-[#c7a6fa] text-white py-16">
       <div className="max-w-7xl mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-4">
-          Ready to Start Your Journey?
+          {t('readyToStartTitle')}
         </h2>
         <p className="max-w-2xl mx-auto mb-8 text-lg">
-          Let’s make your ideas a reality! Contact us today and our team will get back to you quickly.
+          {t('readyToStartDescription')}
         </p>
         <a
           href="/contactus"
           className="inline-block bg-white text-violet-700 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-gray-100 transition-colors duration-300"
         >
-          Contact Us Now
+          {t('contactUsNow')}
         </a>
       </div>
     </section>

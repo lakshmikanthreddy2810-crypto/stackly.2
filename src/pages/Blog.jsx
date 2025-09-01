@@ -9,90 +9,10 @@ import image3 from "../assets/3.jpeg";
 import quiz from "../assets/digital quiz.jpg";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "../LanguageContext";
 
 export default function BlogHero({ darkTheme, setDarkTheme }) {
-  const questions = [
-    {
-      question: "What does SEO stand for?",
-      options: [
-        "Search Engine Optimization",
-        "Social Engagement Operation",
-        "Systematic Email Outreach",
-        "Sales Effective Outreach",
-      ],
-      correctIndex: 0,
-    },
-    {
-      question: "Which platform is best for B2B marketing?",
-      options: ["Instagram", "LinkedIn", "Facebook", "Pinterest"],
-      correctIndex: 1,
-    },
-    {
-      question: "What is a PPC campaign?",
-      options: [
-        "Pay Per Click advertising",
-        "Private Product Communication",
-        "Public Personal Content",
-        "Product Placement Campaign",
-      ],
-      correctIndex: 0,
-    },
-    {
-      question: "Name a popular email marketing tool.",
-      options: ["HubSpot", "Slack", "Zoom", "Dropbox"],
-      correctIndex: 0,
-    },
-    {
-      question: "What is a landing page?",
-      options: [
-        "A homepage",
-        "A page users land on after clicking an ad",
-        "An about us page",
-        "A contact page",
-      ],
-      correctIndex: 1,
-    },
-    {
-      question: "Which metric shows website traffic sources?",
-      options: ["Bounce rate", "Traffic source", "Conversion rate", "CTR"],
-      correctIndex: 1,
-    },
-    {
-      question: "What is content marketing?",
-      options: [
-        "Promoting products by creating valuable content",
-        "Cold calling customers",
-        "Email spam",
-        "Television advertising",
-      ],
-      correctIndex: 0,
-    },
-    {
-      question: "Name one key social media metric.",
-      options: ["Likes", "Emails", "Clicks on a PDF", "Web server logs"],
-      correctIndex: 0,
-    },
-    {
-      question: "What does CTA stand for?",
-      options: [
-        "Call To Action",
-        "Click Through Average",
-        "Content Target Audience",
-        "Customer Trend Analysis",
-      ],
-      correctIndex: 0,
-    },
-    {
-      question: "Why is mobile optimization important?",
-      options: [
-        "Most users browse on mobile devices",
-        "Mobile sites are faster to build",
-        "Desktops are obsolete",
-        "Mobile optimization increases bounce rate",
-      ],
-      correctIndex: 0,
-    },
-  ];
+    const { t } = useLanguage();
 
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
@@ -176,7 +96,7 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
 
   const nextQuestion = () => {
     setSelectedOption(null);
-    if (currentQuestion < questions.length - 1) {
+    if (currentQuestion < 9) { // 10 questions total (0-9)
       setCurrentQuestion(currentQuestion + 1);
     }
   };
@@ -187,102 +107,64 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
       setCurrentQuestion(currentQuestion - 1);
     }
   };
-
-  const isCorrect = selectedOption === questions[currentQuestion].correctIndex;
-  const articles = [
+  const articles = (() => [
     {
       id: 1,
-      title: "Boost Your SEO with These Proven Techniques",
-      excerpt:
-        "Learn the latest SEO strategies that can help your website rank higher and attract more organic traffic.",
+      title: t('article1Title'),
+      excerpt: t('article1Excerpt'),
       imgSrc: image1,
       link: "/blog/article/1",
     },
     {
       id: 2,
-      title: "Mastering Social Media Advertising in 2025",
-      excerpt:
-        "Discover how to create compelling social media campaigns that convert followers into customers.",
+      title: t('article2Title'),
+      excerpt: t('article2Excerpt'),
       imgSrc: image2,
       link: "/blog/article/2",
     },
     {
       id: 3,
-      title: "Email Marketing Best Practices for 2025",
-      excerpt:
-        "Maximize your email marketing ROI with these updated tips and tricks for building engagement.",
+      title: t('article3Title'),
+      excerpt: t('article3Excerpt'),
       imgSrc: image3,
       link: "/blog/article/3",
     },
-  ];
+  ])();
   // Inside your BlogHero component, below Featured Articles section:
 
   const mythsAndFacts = [
     {
-      myth: "You need a lot of money to start investing.",
-      fact: "You can start investing with small amounts thanks to fractional shares and micro-investing apps.",
+      myth: t('myth1'),
+      fact: t('fact1'),
     },
     {
-      myth: "Checking your credit score hurts it.",
-      fact: "Checking your own credit score is a soft inquiry and does not affect your score.",
+      myth: t('myth2'),
+      fact: t('fact2'),
     },
     {
-      myth: "Investing is just like gambling.",
-      fact: "Investing is based on research, strategy, and long-term growth, unlike gambling which relies mostly on chance.",
+      myth: t('myth3'),
+      fact: t('fact3'),
     },
     {
-      myth: "Financial planning is only for the wealthy.",
-      fact: "Financial planning helps anyone manage money better, regardless of income level.",
+      myth: t('myth4'),
+      fact: t('fact4'),
     },
     {
-      myth: "Credit cards lead to debt and should be avoided.",
-      fact: "Used responsibly, credit cards can build your credit score and offer rewards.",
+      myth: t('myth5'),
+      fact: t('fact5'),
     },
     {
-      myth: "You should avoid all risk in investing.",
-      fact: "Taking calculated risks is essential for growing your investments over time.",
+      myth: t('myth6'),
+      fact: t('fact6'),
     },
   ];
   const categories = [
-    "SEO",
-    "Content Marketing",
-    "Social Media",
-    "Email Marketing",
-    "PPC Advertising",
-    "Analytics",
-  ];
-
-  const cards = [
-    {
-      id: 1,
-      title: "SEO Basics",
-      description: "Learn how to optimize your website for search engines.",
-    },
-    {
-      id: 2,
-      title: "Content Strategy",
-      description: "Create engaging content that drives traffic and conversions.",
-    },
-    {
-      id: 3,
-      title: "Social Media Tactics",
-      description: "Boost your brand presence on social platforms.",
-    },
-    {
-      id: 4,
-      title: "Email Campaigns",
-      description: "Design effective email marketing campaigns.",
-    },
-    {
-      id: 5,
-      title: "PPC Fundamentals",
-      description: "Get the most out of paid advertising budgets.",
-    },
-    {
-      id: 6,
-      title: "Data Analytics",
-      description: "Understand your marketing performance with analytics.",
-    },
+    t('seo'),
+    t('contentMarketing'),
+    t('socialMedia'),
+    t('emailMarketing'),
+    t('ppcAdvertising'),
+    t('analytics'),
   ];
 
 
@@ -312,7 +194,7 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            Insights & Strategies for the Digital Era
+            {t('insightsStrategies')}
           </motion.h1>
 
           <motion.p
@@ -321,8 +203,7 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
           >
-            Stay ahead with expert tips, marketing trends, and growth hacks from
-            industry leaders.
+            {t('blogHeroDescription')}
           </motion.p>
 
           <motion.div
@@ -339,7 +220,7 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
               }}
               className="bg-[linear-gradient(to_right,#b57edc,#a259c6,#8d4bb7,#7b3fa2,#6c3483)] text-white px-6 py-3 rounded-lg font-semibold shadow hover:bg-gray-100 transition"
             >
-              Explore
+              {t('explore')}
             </a>
           </motion.div>
         </div>
@@ -348,7 +229,7 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
       {/* User Blogs Section */}
       {blogs.length > 0 && (
         <section className="max-w-7xl mx-auto px-6 py-16 rounded-lg">
-          <h2 className="text-3xl font-bold text-center mb-12 text-orange-400">Latest Blogs</h2>
+          <h2 className="text-3xl font-bold text-center mb-12 text-orange-400">{t('latestBlogs')}</h2>
           <div className="grid gap-10 sm:grid-cols-1 md:grid-cols-3">
             {blogs.map((blog, i) => (
               <article
@@ -365,7 +246,7 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
                   <h3 className="text-xl font-semibold mb-3">{blog.title}</h3>
                   <div className="flex items-center gap-2 mb-2">
                     <img src={blog.authorImage} alt={blog.author} className="w-8 h-8 rounded-full object-cover" />
-                    <span className="text-sm text-gray-600">By {blog.author}</span>
+                    <span className="text-sm text-gray-600">{t('by')} {blog.author}</span>
                   </div>
                   <p className="text-gray-700 mb-5">{blog.summary}</p>
                   <div className="flex gap-2 flex-wrap mb-2">
@@ -391,7 +272,7 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
         className={`max-w-full mx-auto px-6 py-16 rounded-lg ${darkTheme ? 'bg-black' : ''}`}
       >
         <h2 className={`text-3xl font-bold text-center mb-12 ${darkTheme ? 'text-white' : 'text-white'}`}>
-          Featured Articles
+          {t('featuredArticles')}
         </h2>
         <div className="grid gap-10 sm:grid-cols-1 md:grid-cols-3">
           {articles.map(({ id, title, excerpt, imgSrc, link }) => (
@@ -412,7 +293,7 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
                   className={`font-semibold hover:underline ${darkTheme ? 'text-[#fff]' : 'text-indigo-600'}`}
                   onClick={() => navigate(`/blog/article/${id}`, { state: { title, excerpt, imgSrc } })}
                 >
-                  Read More →
+                  {t('readMore')}
                 </button>
               </div>
             </article>
@@ -428,21 +309,21 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
           {/* Left side: Categories list  */}
           <div className="md:w-2/4">
             <h2 className="text-3xl font-bold mb-6 border-b text-violet-900 border-violet-400 pb-3">
-              Categories
+              {t('categories')}
             </h2>
             <div className="mb-6  text-black text-justify">
               <p>
-                Explore our main marketing categories, carefully curated to help you master every facet of digital marketing. Whether you're aiming to improve your search rankings, craft compelling content, manage social media channels, or optimize paid advertising campaigns, our expert insights and strategies will empower you to grow your brand and reach your audience effectively.
+                {t('categoriesDescription')}
               </p>
 
-              <p className="mt-4 font-semibold">Here’s what you’ll gain from exploring these categories:</p>
+              <p className="mt-4 font-semibold">{t('categoriesGainTitle')}</p>
 
               <ul className="list-disc list-inside mt-2 space-y-1">
-                <li>Proven SEO techniques to increase your website’s visibility</li>
-                <li>Content creation tips that engage and convert your audience</li>
-                <li>Social media strategies to build and nurture your community</li>
-                <li>Effective email marketing practices for higher open rates and clicks</li>
-                <li>Pay-per-click advertising know-how to maximize your ad spend</li>
+                <li>{t('categoriesGain1')}</li>
+                <li>{t('categoriesGain2')}</li>
+                <li>{t('categoriesGain3')}</li>
+                <li>{t('categoriesGain4')}</li>
+                <li>{t('categoriesGain5')}</li>
               </ul>
             </div>
 
@@ -452,16 +333,50 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
 
           {/* Right side: 6 cards in 2 columns x 3 rows */}
           <div className="md:w-2/4 grid grid-cols-1 sm:grid-cols-2 gap-8">
-            {cards.map(({ id, title, description }) => (
-              <div
-                key={id}
-                className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow"
-              >
-                <h3 className="text-xl font-semibold  text-center mb-2">{title}</h3>
+            {(() => {
+              const cards = [
+                {
+                  id: 1,
+                  title: t('seoBasics'),
+                  description: t('seoBasicsDesc'),
+                },
+                {
+                  id: 2,
+                  title: t('contentStrategy'),
+                  description: t('contentStrategyDesc'),
+                },
+                {
+                  id: 3,
+                  title: t('socialMediaTactics'),
+                  description: t('socialMediaTacticsDesc'),
+                },
+                {
+                  id: 4,
+                  title: t('emailCampaigns'),
+                  description: t('emailCampaignsDesc'),
+                },
+                {
+                  id: 5,
+                  title: t('ppcFundamentals'),
+                  description: t('ppcFundamentalsDesc'),
+                },
+                {
+                  id: 6,
+                  title: t('dataAnalytics'),
+                  description: t('dataAnalyticsDesc'),
+                },
+              ];
+              return cards.map(({ id, title, description }) => (
+                              <div
+                  key={id}
+                  className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow"
+                >
+                  <h3 className="text-xl font-semibold  text-center mb-2">{title}</h3>
 
-              </div>
-            ))}
-          </div>
+                </div>
+              ));
+            })()}
+            </div>
         </div>
       </section>
 
@@ -471,14 +386,14 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
       <section className={`w-full py-16 ${darkTheme ? 'bg-black' : ''}`}>
         <div className="max-w-7xl mx-auto px-6">
           <h2 className={`text-3xl font-bold text-center mb-12 ${darkTheme ? 'text-white' : 'text-violet-600'}`}>
-            Myths & Facts
+            {t('mythsFacts')}
           </h2>
           <div className={`grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12 ${darkTheme ? 'text-white' : 'text-gray-800'}`}>
             {mythsAndFacts.map(({ myth, fact }, idx) => (
               <div key={idx}>
-                <p className={`font-semibold mb-1 ${darkTheme ? 'text-white' : 'text-black'}`}>Myth:</p>
+                <p className={`font-semibold mb-1 ${darkTheme ? 'text-white' : 'text-black'}`}>{t('myth')}</p>
                 <p className="italic mb-3">"{myth}"</p>
-                <p className={`font-semibold mb-1 ${darkTheme ? 'text-[#a259c6]' : 'text-violet-600'}`}>Fact:</p>
+                <p className={`font-semibold mb-1 ${darkTheme ? 'text-[#a259c6]' : 'text-violet-600'}`}>{t('fact')}</p>
                 <p>{fact}</p>
               </div>
             ))}
@@ -491,62 +406,62 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
       <section className="w-full bg-[#c7a6fa] py-16">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-3xl font-bold text-violet-600 text-center mb-12 text-gray-900">
-            Digital Marketing Tools Comparison
+            {t('digitalMarketingTools')}
           </h2>
 
           <div className="overflow-x-auto">
             <table className="min-w-full border border-gray-300 bg-white rounded-lg overflow-hidden">
               <thead className="bg-violet-600 text-white">
                 <tr>
-                  <th className="py-3 px-6 text-left">Tool</th>
-                  <th className="py-3 px-6 text-left">Pricing</th>
-                  <th className="py-3 px-6 text-left">Features</th>
-                  <th className="py-3 px-6 text-left">Best For</th>
-                  <th className="py-3 px-6 text-left">User Rating</th>
+                  <th className="py-3 px-6 text-left">{t('tool')}</th>
+                  <th className="py-3 px-6 text-left">{t('pricing')}</th>
+                  <th className="py-3 px-6 text-left">{t('features')}</th>
+                  <th className="py-3 px-6 text-left">{t('bestFor')}</th>
+                  <th className="py-3 px-6 text-left">{t('userRating')}</th>
                 </tr>
               </thead>
 
               <tbody className="divide-y divide-gray-200">
                 <tr className="hover:bg-gray-50">
-                  <td className="py-4 px-6 font-semibold">Google Analytics</td>
-                  <td className="py-4 px-6">Free</td>
-                  <td className="py-4 px-6">Web analytics, traffic tracking</td>
-                  <td className="py-4 px-6">All Businesses</td>
+                  <td className="py-4 px-6 font-semibold">{t('googleAnalytics')}</td>
+                  <td className="py-4 px-6">{t('free')}</td>
+                  <td className="py-4 px-6">{t('webAnalyticsTrafficTracking')}</td>
+                  <td className="py-4 px-6">{t('allBusinesses')}</td>
                   <td className="py-4 px-6">4.7/5</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="py-4 px-6 font-semibold">SEMrush</td>
+                  <td className="py-4 px-6 font-semibold">{t('semrush')}</td>
                   <td className="py-4 px-6">$119.95/month</td>
-                  <td className="py-4 px-6">SEO, PPC, content marketing</td>
-                  <td className="py-4 px-6">Marketers, Agencies</td>
+                  <td className="py-4 px-6">{t('seoPpcContentMarketing')}</td>
+                  <td className="py-4 px-6">{t('marketersAgencies')}</td>
                   <td className="py-4 px-6">4.5/5</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="py-4 px-6 font-semibold">HubSpot</td>
+                  <td className="py-4 px-6 font-semibold">{t('hubspot')}</td>
                   <td className="py-4 px-6">Free - Custom pricing</td>
-                  <td className="py-4 px-6">CRM, email marketing, automation</td>
-                  <td className="py-4 px-6">SMBs to Enterprises</td>
+                  <td className="py-4 px-6">{t('crmEmailMarketingAutomation')}</td>
+                  <td className="py-4 px-6">{t('smbsToEnterprises')}</td>
                   <td className="py-4 px-6">4.4/5</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="py-4 px-6 font-semibold">Mailchimp</td>
+                  <td className="py-4 px-6 font-semibold">{t('mailchimp')}</td>
                   <td className="py-4 px-6">Free - $299/month</td>
-                  <td className="py-4 px-6">Email marketing, automation</td>
-                  <td className="py-4 px-6">Small to Medium Businesses</td>
+                  <td className="py-4 px-6">{t('emailMarketingAutomation')}</td>
+                  <td className="py-4 px-6">{t('smallToMediumBusinesses')}</td>
                   <td className="py-4 px-6">4.3/5</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="py-4 px-6 font-semibold">Hootsuite</td>
+                  <td className="py-4 px-6 font-semibold">{t('hootsuite')}</td>
                   <td className="py-4 px-6">$49/month</td>
-                  <td className="py-4 px-6">Social media management</td>
-                  <td className="py-4 px-6">Social media teams</td>
+                  <td className="py-4 px-6">{t('socialMediaManagement')}</td>
+                  <td className="py-4 px-6">{t('socialMediaTeams')}</td>
                   <td className="py-4 px-6">4.2/5</td>
                 </tr>
                 <tr className="hover:bg-gray-50">
-                  <td className="py-4 px-6 font-semibold">Google Ads</td>
-                  <td className="py-4 px-6">Pay per click</td>
-                  <td className="py-4 px-6">PPC advertising platform</td>
-                  <td className="py-4 px-6">Advertisers</td>
+                  <td className="py-4 px-6 font-semibold">{t('googleAds')}</td>
+                  <td className="py-4 px-6">{t('payPerClick')}</td>
+                  <td className="py-4 px-6">{t('ppcAdvertisingPlatform')}</td>
+                  <td className="py-4 px-6">{t('advertisers')}</td>
                   <td className="py-4 px-6">4.6/5</td>
                 </tr>
               </tbody>
@@ -554,7 +469,7 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
           </div>
         </div>
       </section>
-       <section className={`max-w-full mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center rounded-lg shadow-md ${darkTheme ? 'bg-black' : 'bg-gray-50'}`}>
+      <section className={`max-w-full mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center rounded-lg shadow-md ${darkTheme ? 'bg-black' : 'bg-gray-50'}`}>
         {/* Left Side Image */}
         <div>
           <img
@@ -567,59 +482,149 @@ export default function BlogHero({ darkTheme, setDarkTheme }) {
         {/* Right Side Quiz */}
         <div className={`${darkTheme ? 'bg-black text-white' : 'bg-white'} p-8 rounded-lg shadow-md`}>
           <h2 className={`text-2xl font-bold mb-6 ${darkTheme ? 'text-white' : 'text-violet-600'}`}>
-            Digital Marketing Quiz
+            {t('digitalMarketingQuiz')}
           </h2>
-          <p className="text-lg mb-8">{questions[currentQuestion].question}</p>
-          <div className="flex flex-col gap-4">
-            {questions[currentQuestion].options.map((option, idx) => {
-              let bgColor = darkTheme ? 'bg-[#18181c] hover:bg-[#232136] text-white' : 'bg-gray-100 hover:bg-gray-200';
-              if (selectedOption !== null) {
-                if (idx === questions[currentQuestion].correctIndex) {
-                  bgColor = darkTheme ? 'bg-green-900 bg-opacity-40 cursor-default' : 'bg-green-100 bg-opacity-40 cursor-default';
-                } else if (idx === selectedOption && selectedOption !== questions[currentQuestion].correctIndex) {
-                  bgColor = darkTheme ? 'bg-red-900 bg-opacity-40 cursor-default' : 'bg-red-100 bg-opacity-40 cursor-default';
-                } else {
-                  bgColor = darkTheme ? 'bg-[#232136] cursor-default text-white' : 'bg-gray-100 cursor-default';
-                }
-              }
-              return (
-                <button
-                  key={idx}
-                  className={`text-left p-3 rounded border border-gray-300 ${bgColor} transition-colors duration-300`}
-                  onClick={() => handleOptionClick(idx)}
-                  disabled={selectedOption !== null}
-                >
-                  {option}
-                </button>
-              );
-            })}
-          </div>
-          <div className="flex justify-between mt-8">
-            <button
-              onClick={prevQuestion}
-              disabled={currentQuestion === 0}
-              className={`px-4 py-2 rounded ${currentQuestion === 0
-                  ? darkTheme ? 'bg-gray-700 cursor-not-allowed text-white' : 'bg-gray-300 cursor-not-allowed'
-                  : darkTheme ? 'bg-[#a259c6] text-white hover:bg-[#7c5dc7]' : 'bg-violet-600 text-white hover:bg-violet-700'
-                }`}
-            >
-              Previous
-            </button>
-            <button
-              onClick={nextQuestion}
-              disabled={currentQuestion === questions.length - 1}
-              className={`px-4 py-2 rounded ${currentQuestion === questions.length - 1
-                  ? darkTheme ? 'bg-gray-700 cursor-not-allowed text-white' : 'bg-gray-300 cursor-not-allowed'
-                  : darkTheme ? 'bg-[#a259c6] text-white hover:bg-[#7c5dc7]' : 'bg-violet-600 text-white hover:bg-violet-700'
-                }`}
-            >
-              Next
-            </button>
-          </div>
-          <p className={`mt-6 text-sm text-center ${darkTheme ? 'text-white' : 'text-gray-600'}`}>
-            Question {currentQuestion + 1} of {questions.length}
-          </p>
-        </div>
+          {(() => {
+             const questions = [
+               {
+                 question: t('quizQuestion1'),
+                 options: [
+                   t('quizOption1a'),
+                   t('quizOption1b'),
+                   t('quizOption1c'),
+                   t('quizOption1d'),
+                 ],
+                 correctIndex: 0,
+               },
+               {
+                 question: t('quizQuestion2'),
+                 options: [t('quizOption2a'), t('quizOption2b'), t('quizOption2c'), t('quizOption2d')],
+                 correctIndex: 1,
+               },
+               {
+                 question: t('quizQuestion3'),
+                 options: [
+                   t('quizOption3a'),
+                   t('quizOption3b'),
+                   t('quizOption3c'),
+                   t('quizOption3d'),
+                 ],
+                 correctIndex: 0,
+               },
+               {
+                 question: t('quizQuestion4'),
+                 options: [t('quizOption4a'), t('quizOption4b'), t('quizOption4c'), t('quizOption4d')],
+                 correctIndex: 0,
+               },
+               {
+                 question: t('quizQuestion5'),
+                 options: [
+                   t('quizOption5a'),
+                   t('quizOption5b'),
+                   t('quizOption5c'),
+                   t('quizOption5d'),
+                 ],
+                 correctIndex: 1,
+               },
+               {
+                 question: t('quizQuestion6'),
+                 options: [t('quizOption6a'), t('quizOption6b'), t('quizOption6c'), t('quizOption6d')],
+                 correctIndex: 1,
+               },
+               {
+                 question: t('quizQuestion7'),
+                 options: [
+                   t('quizOption7a'),
+                   t('quizOption7b'),
+                   t('quizOption7c'),
+                   t('quizOption7d'),
+                 ],
+                 correctIndex: 0,
+               },
+               {
+                 question: t('quizQuestion8'),
+                 options: [t('quizOption8a'), t('quizOption8b'), t('quizOption8c'), t('quizOption8d')],
+                 correctIndex: 0,
+               },
+               {
+                 question: t('quizQuestion9'),
+                 options: [
+                   t('quizOption9a'),
+                   t('quizOption9b'),
+                   t('quizOption9c'),
+                   t('quizOption9d'),
+                 ],
+                 correctIndex: 0,
+               },
+               {
+                 question: t('quizQuestion10'),
+                 options: [
+                   t('quizOption10a'),
+                   t('quizOption10b'),
+                   t('quizOption10c'),
+                   t('quizOption10d'),
+                 ],
+                 correctIndex: 0,
+               },
+             ];
+             
+             return (
+               <>
+                 <p className="text-lg mb-8">{questions[currentQuestion].question}</p>
+                 <div className="flex flex-col gap-4">
+                   {questions[currentQuestion].options.map((option, idx) => {
+                     let bgColor = darkTheme ? 'bg-[#18181c] hover:bg-[#232136] text-white' : 'bg-gray-100 hover:bg-gray-200';
+                     if (selectedOption !== null) {
+                       if (idx === questions[currentQuestion].correctIndex) {
+                         bgColor = darkTheme ? 'bg-green-900 bg-opacity-40 cursor-default' : 'bg-green-100 bg-opacity-40 cursor-default';
+                       } else if (idx === selectedOption && selectedOption !== questions[currentQuestion].correctIndex) {
+                         bgColor = darkTheme ? 'bg-red-900 bg-opacity-40 cursor-default' : 'bg-red-100 bg-opacity-40 cursor-default';
+                       } else {
+                         bgColor = darkTheme ? 'bg-[#232136] cursor-default text-white' : 'bg-gray-100 cursor-default';
+                       }
+                     }
+                     return (
+                       <button
+                         key={idx}
+                         className={`text-left p-3 rounded border border-gray-300 ${bgColor} transition-colors duration-300`}
+                         onClick={() => handleOptionClick(idx)}
+                         disabled={selectedOption !== null}
+                       >
+                         {option}
+                       </button>
+                     );
+                   })}
+                 </div>
+                 <div className="flex justify-between mt-8">
+                   <button
+                     onClick={prevQuestion}
+                     disabled={currentQuestion === 0}
+                     className={`px-4 py-2 rounded ${currentQuestion === 0
+                         ? darkTheme ? 'bg-gray-700 cursor-not-allowed text-white' : 'bg-gray-300 cursor-not-allowed'
+                         : darkTheme ? 'bg-[#a259c6] text-white hover:bg-[#7c5dc7]' : 'bg-violet-600 text-white hover:bg-violet-700'
+                       }`}
+                   >
+                     {t('previous')}
+                   </button>
+                   <button
+                     onClick={nextQuestion}
+                     disabled={currentQuestion === 9}
+                     className={`px-4 py-2 rounded ${currentQuestion === 9
+                         ? darkTheme ? 'bg-gray-700 cursor-not-allowed text-white' : 'bg-gray-300 cursor-not-allowed'
+                         : darkTheme ? 'bg-[#a259c6] text-white hover:bg-[#7c5dc7]' : 'bg-violet-600 text-white hover:bg-violet-700'
+                       }`}
+                   >
+                     {t('next')}
+                   </button>
+                 </div>
+                 <p className={`mt-6 text-sm text-center ${darkTheme ? 'text-white' : 'text-gray-600'}`}>
+                   {t('question')} {currentQuestion + 1} {t('of')} 10
+                 </p>
+               </>
+             );
+           })()}
+         </div>
+      
       </section>
 
 

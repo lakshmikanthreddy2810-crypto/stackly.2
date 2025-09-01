@@ -15,7 +15,10 @@ import "aos/dist/aos.css";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import Header from "../Header";
 import Footer from "../Footer";
+import { useLanguage } from "../LanguageContext";
+
 export default function Home({ darkTheme, setDarkTheme }) {
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const whoWeAreRef = React.useRef(null);
@@ -58,49 +61,49 @@ export default function Home({ darkTheme, setDarkTheme }) {
     return <>{display}{suffix}</>;
   };
   // Animated words for the 'insight,' text
-  const animatedWords = ['insight,', 'strategy,', 'growth,', 'impact,', 'success,'];
+  const animatedWords = t('animatedWords');
   const [currentWordIdx, setCurrentWordIdx] = React.useState(0);
   React.useEffect(() => {
     const interval = setInterval(() => {
       setCurrentWordIdx(idx => (idx + 1) % animatedWords.length);
     }, 1800);
     return () => clearInterval(interval);
-  }, []);
+  }, [animatedWords.length]);
   const serviceCards = [
     {
       image: seoImg,
-      title: "Search Engine Optimization (SEO)",
-      subtitle: "Boost your search rankings and drive organic traffic to your website with our comprehensive SEO strategies. Our SEO experts use the latest techniques in keyword research, on-page and off-page optimization, and technical SEO to ensure your business stands out in search engine results and attracts high-quality leads.",
+      title: t('seoTitle'),
+      subtitle: t('seoDesc'),
       bg: 'linear-gradient(to right, #b57edc, #a259c6, #8d4bb7, #7b3fa2, #6c3483)'
     },
     {
       image: smmImg,
-      title: "Social Media Marketing (SMM)",
-      subtitle: "Engage with your audience across all major social platforms and build meaningful connections. We create tailored content, manage your profiles, and run targeted ad campaigns to grow your brand presence, increase followers, and drive measurable engagement and conversions.",
+      title: t('smmTitle'),
+      subtitle: t('smmDesc'),
       bg: '#fff'
     },
     {
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2015&q=80",
-      title: "Pay-Per-Click Advertising (PPC)",
-      subtitle: "Drive targeted traffic and maximize ROI with our data-driven PPC campaigns and optimization. We handle everything from keyword selection and ad creation to bid management and analytics, ensuring your ads reach the right audience and deliver the best possible return on investment.",
+      title: t('ppcTitle'),
+      subtitle: t('ppcDesc'),
       bg: '#fff'
     },
     {
       image: contentImg,
-      title: "Content Marketing",
-      subtitle: "Create compelling content that resonates with your audience and drives meaningful engagement. Our team crafts blogs, articles, infographics, videos, and more to establish your brand as an authority, improve SEO, and nurture customer relationships.",
+      title: t('contentTitle'),
+      subtitle: t('contentDesc'),
       bg: '#fff'
     },
     {
       image: emailImg,
-      title: "Email Marketing & Automation",
-      subtitle: "Nurture leads and drive conversions with personalized email campaigns and automation. We design, segment, and automate email flows to deliver the right message at the right time, increasing open rates, click-throughs, and customer loyalty.",
+      title: t('emailTitle'),
+      subtitle: t('emailDesc'),
       bg: '#fff'
     },
     {
       image: websiteImg,
-      title: "Website Design & Development",
-      subtitle: "Create stunning, responsive websites that convert visitors into customers and drive growth. Our web design and development team builds fast, secure, and user-friendly sites tailored to your brand and business goals, ensuring a seamless experience across all devices.",
+      title: t('webTitle'),
+      subtitle: t('webDesc'),
       bg: '#fff'
     }
   ];
@@ -119,14 +122,14 @@ export default function Home({ darkTheme, setDarkTheme }) {
     ...serviceCards,
     {
       image: ourservicesImg,
-      title: "Brand Strategy & Consulting",
-      subtitle: "Develop a powerful brand identity and strategy to stand out in your market. We help you define your mission, values, and unique selling proposition, and create a cohesive brand experience that resonates with your target audience.",
+      title: t('brandTitle'),
+      subtitle: t('brandDesc'),
       bg: '#fff'
     },
     {
       image: ppcImg,
-      title: "Analytics & Conversion Optimization",
-      subtitle: "Leverage analytics to optimize conversions and maximize your marketing ROI. We track user behavior, analyze data, and implement A/B testing to continuously improve your website and campaigns, turning more visitors into loyal customers.",
+      title: t('analyticsTitle'),
+      subtitle: t('analyticsDesc'),
       bg: '#fff'
     }
   ];
@@ -178,7 +181,7 @@ export default function Home({ darkTheme, setDarkTheme }) {
   <div className={`relative z-20 h-full flex flex-col items-center justify-center text-center px-4 ${darkTheme ? 'text-white' : ''}`}>
           <div className="max-w-4xl mx-auto animate-fade-in-up">
             <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-              Transform Your Business with
+              {t('heroTitle')}
               <span
                 className="bg-clip-text text-transparent"
                 style={{
@@ -189,13 +192,12 @@ export default function Home({ darkTheme, setDarkTheme }) {
                   color: 'transparent'
                 }}
               >
-                {" "}Digital Marketing
+                {" "}{t('heroSubtitle')}
               </span>
             </h1>
             
             <p className="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto leading-relaxed">
-              Drive growth, increase engagement, and dominate your market with our cutting-edge digital marketing strategies. 
-              From SEO to social media, we've got your success covered.
+              {t('heroDescription')}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -208,7 +210,7 @@ export default function Home({ darkTheme, setDarkTheme }) {
                 className="px-8 py-4 text-white rounded-lg font-semibold text-lg shadow-lg transition-all duration-300 transform hover:scale-105"
                 style={{ background: 'linear-gradient(to right, #b57edc, #a259c6, #8d4bb7, #7b3fa2, #6c3483)' }}
               >
-                Get Started Today
+                {t('getStartedButton')}
               </button>
             </div>
           </div>
@@ -249,9 +251,9 @@ export default function Home({ darkTheme, setDarkTheme }) {
 
             {/* Right Side - Content */}
             <div className="space-y-6" data-aos="fade-left">
-                <h2 className={`text-4xl md:text-5xl font-bold   ${darkTheme ? 'text-white' : 'text-gray-700'}`}>Why Choose Us</h2>
+                <h2 className={`text-4xl md:text-5xl font-bold   ${darkTheme ? 'text-white' : 'text-gray-700'}`}>{t('whyChooseUsTitle')}</h2>
                 <p className={`text-lg leading-relaxed mb-6 ${darkTheme ? 'text-white' : 'text-gray-700'}`}>
-                  Discover what sets us apart: expertise, data-driven results, 24/7 support, and a proven track record of successful website projects. Partner with us for your website's digital growth and online success.
+                  {t('whyChooseUsDescription')}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
                   <div className={`flex items-start gap-4 rounded-xl p-4 ${darkTheme ? 'bg-black' : 'bg-[#f6f2fa]'}`}> 
@@ -261,8 +263,8 @@ export default function Home({ darkTheme, setDarkTheme }) {
                       </svg>
                     </div>
                     <div>
-                      <h3 className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Expert Team</h3>
-                      <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Certified professionals with proven website project track records.</p>
+                      <h3 className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('expertTeam')}</h3>
+                      <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('expertTeamDesc')}</p>
                     </div>
                   </div>
                   <div className={`flex items-start gap-4 rounded-xl p-4 ${darkTheme ? 'bg-black' : 'bg-[#f6f2fa]'}`}> 
@@ -272,8 +274,8 @@ export default function Home({ darkTheme, setDarkTheme }) {
                       </svg>
                     </div>
                     <div>
-                      <h3 className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`} >Data-Driven</h3>
-                      <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Website results backed by analytics and insights.</p>
+                      <h3 className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`} >{t('dataDriven')}</h3>
+                      <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('dataDrivenDesc')}</p>
                     </div>
                   </div>
                   <div className={`flex items-start gap-4 rounded-xl p-4 ${darkTheme ? 'bg-black' : 'bg-[#f6f2fa]'}`}> 
@@ -283,8 +285,8 @@ export default function Home({ darkTheme, setDarkTheme }) {
                       </svg>
                     </div>
                     <div>
-                      <h3  className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>24/7 Support</h3>
-                      <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Round-the-clock website assistance for your success.</p>
+                      <h3  className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('support247')}</h3>
+                      <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('support247Desc')}</p>
                     </div>
                   </div>
                   <div className={`flex items-start gap-4 rounded-xl p-4 ${darkTheme ? 'bg-black' : 'bg-[#f6f2fa]'}`}> 
@@ -295,8 +297,8 @@ export default function Home({ darkTheme, setDarkTheme }) {
                       </svg>
                     </div>
                     <div>
-                      <h3 className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Proven Results</h3>
-                      <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Proven track record of successful website campaigns.</p>
+                      <h3 className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('provenResults')}</h3>
+                      <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('provenResultsDesc')}</p>
                     </div>
                   </div>
                 </div>
@@ -307,7 +309,7 @@ export default function Home({ darkTheme, setDarkTheme }) {
                   style={{ background: 'linear-gradient(to right, #b57edc, #a259c6, #8d4bb7, #7b3fa2, #6c3483)' }}
                   onClick={() => navigate('/about')}
                 >
-                  Learn More About Us
+                  {t('learnMoreButton')}
                 </button>
               </div>
             </div>
@@ -328,7 +330,7 @@ export default function Home({ darkTheme, setDarkTheme }) {
           {/* Section Header */}
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold mb-6" style={{ color: '#fff' }}>
-              Our Top Services
+              {t('ourTopServices')}
             </h2>
           </div>
 
@@ -416,7 +418,7 @@ export default function Home({ darkTheme, setDarkTheme }) {
                   fontSize: '2.5rem',
                   letterSpacing: '1px',
                   lineHeight: 1
-                }}>marketing is</span>
+                }}>{t('marketingIs')}</span>
                 <span style={{
                   display: 'block',
                   width: '12rem',
@@ -443,10 +445,10 @@ export default function Home({ darkTheme, setDarkTheme }) {
               </div>
               <div className="flex items-center mb-2">
                 <span className="text-6xl md:text-7xl font-extrabold text-[#53295a] mr-2 metric-scroll" data-target="50">21</span>
-                <span className="text-lg font-semibold slide-in-metric-label" style={{ color: '#8d6fd1' }}>Campaigns Launched</span>
+                <span className="text-lg font-semibold slide-in-metric-label" style={{ color: '#8d6fd1' }}>{t('campaignsLaunched')}</span>
               </div>
               <p className="text-lg text-justify text-[#53295a] max-w-2xl mb-4">
-                <span className={`text-lg text-justify max-w-2xl mb-4 ${darkTheme ? 'text-white' : 'text-[#53295a]'}`}>We have successfully launched 50+ digital marketing campaigns, helping brands increase their online presence, generate quality leads, and boost ROI. Our expertise covers SEO, social media, PPC, content marketing, and analytics—empowering businesses to reach their target audience and achieve measurable growth in the digital landscape.</span>
+                <span className={`text-lg text-justify max-w-2xl mb-4 ${darkTheme ? 'text-white' : 'text-[#53295a]'}`}>{t('impactDescription')}</span>
               </p>
             </div>
             {/* Impact Image on the right */}
@@ -463,19 +465,19 @@ export default function Home({ darkTheme, setDarkTheme }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="flex flex-col items-center justify-center rounded-xl p-8 shadow-lg animate-zoom-in" style={{ background: 'linear-gradient(135deg, #6a4fc2 0%, #a98be7 100%)' }}>
               <span className="text-4xl md:text-5xl font-extrabold text-white metric-scroll"><AnimatedNumber value={12000} duration={1500} /></span>
-              <span className="text-lg font-semibold text-white slide-in-left">Total Customers</span>
+              <span className="text-lg font-semibold text-white slide-in-left">{t('totalCustomers')}</span>
             </div>
             <div className="flex flex-col items-center justify-center rounded-xl p-8 shadow-lg" style={{ background: 'linear-gradient(135deg, #6a4fc2 0%, #a98be7 100%)' }}>
               <span className="text-4xl md:text-5xl font-extrabold text-white metric-scroll"><AnimatedNumber value={320} duration={1500} /></span>
-              <span className="text-lg font-semibold text-white slide-in-left">Enterprise Clients</span>
+              <span className="text-lg font-semibold text-white slide-in-left">{t('enterpriseClients')}</span>
             </div>
             <div className="flex flex-col items-center justify-center rounded-xl p-8 shadow-lg" style={{ background: 'linear-gradient(135deg, #6a4fc2 0%, #a98be7 100%)' }}>
               <span className="text-4xl md:text-5xl font-extrabold text-white metric-scroll"><AnimatedNumber value={99} duration={1500} suffix="%" /></span>
-              <span className="text-lg font-semibold text-white slide-in-left">Uptime Guarantee</span>
+              <span className="text-lg font-semibold text-white slide-in-left">{t('uptimeGuarantee')}</span>
             </div>
             <div className="flex flex-col items-center justify-center rounded-xl p-8 shadow-lg" style={{ background: 'linear-gradient(135deg, #6a4fc2 0%, #a98be7 100%)' }}>
               <span className="text-4xl md:text-5xl font-extrabold text-white metric-scroll"><AnimatedNumber value={75} duration={1500} /></span>
-              <span className="text-lg font-semibold text-white slide-in-left">AI Integrations</span>
+              <span className="text-lg font-semibold text-white slide-in-left">{t('aiIntegrations')}</span>
             </div>
           </div>
         </div>
@@ -489,78 +491,78 @@ export default function Home({ darkTheme, setDarkTheme }) {
             <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-6">
               <div data-aos="fade-right">
                 <h2 className="text-4xl md:text-5xl font-bold mb-2" style={{ color: '#53295a' }}>
-                  What Our <span style={{ color: '#a259c6' }}>Clients Say</span>
+                  {t('whatOurClientsSay')} <span style={{ color: '#a259c6' }}>{t('clientsSay')}</span>
                 </h2>
                 <p className="text-lg max-w-xl" style={{ color: darkTheme ? '#fff' : '#4b5563' }}>
-                  Real feedback from businesses that trust us! See how we help brands grow.
+                  {t('testimonialsSubtitle')}
                 </p>
               </div>
               {/* Removed Get a Free Consultation button */}
             </div>
             {/* Testimonials Carousel (slideshow, 3 at a time, arrows, 6+ cards) */}
             {(() => {
-              const testimonials = [
-                {
-                  border: '#b57edc',
-                  icon: '#b57edc',
-                  title: 'A Game-Changer for Our Business',
-                  text: 'Edisi Software transformed our outdated website into a sleek, modern platform that boosted our conversions by 47%! The team was professional, creative, and attentive to our needs.',
-                  img: 'https://randomuser.me/api/portraits/men/45.jpg',
-                  name: 'Adnan Ashif',
-                  role: 'CEO, EdisiLogic',
-                  stars: '#b57edc',
-                },
-                {
-                  border: '#a259c6',
-                  icon: '#a259c6',
-                  title: 'Exceptional Service & Outstanding Results',
-                  text: 'From branding to web development, Edisi exceeded our expectations. Their strategic approach and attention to detail helped us create a seamless online experience for our customers.',
-                  img: 'https://randomuser.me/api/portraits/women/65.jpg',
-                  name: 'Sarah Lamin',
-                  role: 'CMO, MarketWork',
-                  stars: '#a259c6',
-                },
-                {
-                  border: '#8d4bb7',
-                  icon: '#8d4bb7',
-                  title: 'Creative, Reliable, and Results-Driven',
-                  text: 'Working with Edisi was a fantastic experience! They delivered a stunning e-commerce website that\'s fast, user-friendly, and beautifully designed. Couldn\'t be happier.',
-                  img: 'https://randomuser.me/api/portraits/women/32.jpg',
-                  name: 'Esther Howard',
-                  role: 'Founder, ShopEase',
-                  stars: '#8d4bb7',
-                },
-                // 3 more demo testimonials
-                {
-                  border: '#b57edc',
-                  icon: '#b57edc',
-                  title: 'Outstanding Support',
-                  text: 'The support team at Edisi is always available and quick to resolve any issues. Their dedication to customer satisfaction is unmatched.',
-                  img: 'https://randomuser.me/api/portraits/men/32.jpg',
-                  name: 'Michael Chen',
-                  role: 'CTO, TechNova',
-                  stars: '#b57edc',
-                },
-                {
-                  border: '#a259c6',
-                  icon: '#a259c6',
-                  title: 'Great Results, Every Time',
-                  text: 'We have worked with Edisi on multiple projects and they always deliver great results. Highly recommended for any digital needs.',
-                  img: 'https://randomuser.me/api/portraits/men/65.jpg',
-                  name: 'David Lee',
-                  role: 'Marketing Director, Brandify',
-                  stars: '#a259c6',
-                },
-                {
-                  border: '#8d4bb7',
-                  icon: '#8d4bb7',
-                  title: 'Professional & Creative',
-                  text: 'Edisi\'s creative team brought our vision to life. The website looks amazing and our customers love it!',
-                  img: 'https://randomuser.me/api/portraits/women/45.jpg',
-                  name: 'Priya Singh',
-                  role: 'Owner, Artistry',
-                  stars: '#8d4bb7',
-                },
+                             const testimonials = [
+                 {
+                   border: '#b57edc',
+                   icon: '#b57edc',
+                   title: t('testimonial1Title'),
+                   text: t('testimonial1Text'),
+                   img: 'https://randomuser.me/api/portraits/men/45.jpg',
+                   name: t('testimonial1Name'),
+                   role: t('testimonial1Role'),
+                   stars: '#b57edc',
+                 },
+                                 {
+                   border: '#a259c6',
+                   icon: '#a259c6',
+                   title: t('testimonial2Title'),
+                   text: t('testimonial2Text'),
+                   img: 'https://randomuser.me/api/portraits/women/65.jpg',
+                   name: t('testimonial2Name'),
+                   role: t('testimonial2Role'),
+                   stars: '#a259c6',
+                 },
+                                 {
+                   border: '#8d4bb7',
+                   icon: '#8d4bb7',
+                   title: t('testimonial3Title'),
+                   text: t('testimonial3Text'),
+                   img: 'https://randomuser.me/api/portraits/women/32.jpg',
+                   name: t('testimonial3Name'),
+                   role: t('testimonial3Role'),
+                   stars: '#8d4bb7',
+                 },
+                                 // 3 more demo testimonials
+                 {
+                   border: '#b57edc',
+                   icon: '#b57edc',
+                   title: t('testimonial4Title'),
+                   text: t('testimonial4Text'),
+                   img: 'https://randomuser.me/api/portraits/men/32.jpg',
+                   name: t('testimonial4Name'),
+                   role: t('testimonial4Role'),
+                   stars: '#b57edc',
+                 },
+                                 {
+                   border: '#a259c6',
+                   icon: '#a259c6',
+                   title: t('testimonial5Title'),
+                   text: t('testimonial5Text'),
+                   img: 'https://randomuser.me/api/portraits/men/65.jpg',
+                   name: t('testimonial5Name'),
+                   role: t('testimonial5Role'),
+                   stars: '#a259c6',
+                 },
+                                 {
+                   border: '#8d4bb7',
+                   icon: '#8d4bb7',
+                   title: t('testimonial6Title'),
+                   text: t('testimonial6Text'),
+                   img: 'https://randomuser.me/api/portraits/women/45.jpg',
+                   name: t('testimonial6Name'),
+                   role: t('testimonial6Role'),
+                   stars: '#8d4bb7',
+                 },
               ];
               const [testimonialIdx, setTestimonialIdx] = React.useState(0);
               React.useEffect(() => {
@@ -633,19 +635,18 @@ export default function Home({ darkTheme, setDarkTheme }) {
             {/* Left: Content */}
             <div className="order-2 md:order-1">
               <h2 className="text-4xl md:text-5xl font-extrabold mb-4">
-                <span className={`${darkTheme ? 'text-white' : 'text-black'}`}>Get Started </span>
-                <span className="text-[#a259c6]">Today</span>
+                <span className={`${darkTheme ? 'text-white' : 'text-black'}`}>{t('getStartedToday')} </span>
+                <span className="text-[#a259c6]">{t('today')}</span>
               </h2>
               <p className="text-lg mb-8 text-justify text-[#53295a] max-w-2xl">
-                <span className={`text-lg mb-8 text-justify max-w-2xl ${darkTheme ? 'text-white' : 'text-[#53295a]'}`}>Drive growth, increase engagement, and dominate your market with our cutting-edge digital marketing strategies. 
-                From SEO to social media, we've got your success covered.</span>
+                <span className={`text-lg mb-8 text-justify max-w-2xl ${darkTheme ? 'text-white' : 'text-[#53295a]'}`}>{t('ctaDescription')}</span>
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <button
                   onClick={() => navigate('/contactus')}
                   className="px-8 py-4 text-white rounded-lg font-semibold text-lg shadow-lg transition-all duration-300 transform hover:scale-105 bg-gradient-to-r from-[#b57edc] via-[#a259c6] to-[#6c3483]"
                 >
-                  Get Started Today
+                  {t('getStartedButton')}
                 </button>
               </div>
             </div>

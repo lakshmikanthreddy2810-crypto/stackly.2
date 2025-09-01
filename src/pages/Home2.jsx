@@ -4,6 +4,7 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import Header from "../Header";
 import Footer from "../Footer";
+import { useLanguage } from "../LanguageContext";
 import home2hero from "../assets/home2hero.mp4";
 import whychoose from "../assets/whychoose.jpg";
 import ceoBg from "../assets/ceo.jpg";
@@ -101,17 +102,18 @@ function TeamCarousel() {
 
 // TrendsTips Section
 function TrendsTips() {
+  const { t } = useLanguage();
   const tips = [
-    "Leverage video content for higher engagement.",
-    "Optimize for voice search in 2025.",
-    "Personalize your email marketing.",
-    "Focus on mobile-first design.",
-    "Utilize AI for smarter ad targeting.",
-    "Build trust with authentic storytelling.",
-    "Invest in SEO for long-term growth.",
-    "Embrace short-form video trends.",
-    "Use analytics to refine your strategy.",
-    "Engage with your audience on social media.",
+    t('tip1'),
+    t('tip2'),
+    t('tip3'),
+    t('tip4'),
+    t('tip5'),
+    t('tip6'),
+    t('tip7'),
+    t('tip8'),
+    t('tip9'),
+    t('tip10'),
   ];
   const [index, setIndex] = React.useState(0);
   React.useEffect(() => {
@@ -139,6 +141,7 @@ function TrendsTips() {
 
 const Home2 = ({ darkTheme, setDarkTheme }) => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   useEffect(() => {
     AOS.init({
       duration: 1000,
@@ -167,69 +170,69 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
         {/* Hero Content */}
   <div className={`relative z-20 flex flex-col items-center justify-center text-center px-4 animate-fade-in-up w-full ${darkTheme ? 'text-white' : ''}`}>
           <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            Elevate Your Brand with
+            {t('home2HeroTitle')}
             <span className="ml-3 bg-clip-text text-transparent inline-block" style={{
               background: 'linear-gradient(to right, #b57edc, #a259c6, #8d4bb7, #7b3fa2, #6c3483)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
               color: 'transparent'
-            }}>Digital Marketing</span>
+            }}>{t('home2HeroSubtitle')}</span>
           </h1>
           <p className="text-xl md:text-2xl mb-8 text-gray-200 max-w-3xl mx-auto leading-relaxed animate-fade-in">
-            Unlock your business potential with data-driven strategies, creative campaigns, and the latest in digital marketing technology. Grow your audience, boost engagement, and achieve measurable results with our expert team.
+            {t('home2HeroDescription')}
           </p>
         </div>
       </section>
       {/* Meet Our Team Section (redesigned) */}
   <section className={`relative z-20 py-20 ${darkTheme ? 'bg-black text-white' : 'bg-white'}`} data-aos="fade-right">
         <div className="max-w-5xl mx-auto px-4 animate-fade-in-up">
-          <h2 className={`text-4xl md:text-5xl font-bold mb-2 text-center ${darkTheme ? 'text-white' : 'text-[#222]'}`} style={{ fontFamily: 'serif' }}>Meet The Team</h2>
-          <p className={`text-lg text-center mb-10 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Behind The Creative Process Of Building Your Brand</p>
+          <h2 className={`text-4xl md:text-5xl font-bold mb-2 text-center ${darkTheme ? 'text-white' : 'text-[#222]'}`} style={{ fontFamily: 'serif' }}>{t('meetTheTeam')}</h2>
+          <p className={`text-lg text-center mb-10 ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('teamSubtitle')}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-12 gap-x-6">
             {/* Row 1 */}
             <div className="flex flex-col items-center">
               <div className="w-32 h-32 rounded-full border-8 border-[#a259c6] flex items-center justify-center overflow-hidden mb-4">
                 <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Aaren Davis" className="w-full h-full object-cover" />
               </div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>Aaren Davis</div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>MARKETING EXPERT</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>{t('teamMember1Name')}</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>{t('teamMember1Role')}</div>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-32 h-32 rounded-full border-8 border-[#a259c6] flex items-center justify-center overflow-hidden mb-4">
                 <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cadence Daniel" className="w-full h-full object-cover" />
               </div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>Cadence Daniel</div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>ADVERTISING HEAD</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>{t('teamMember2Name')}</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>{t('teamMember2Role')}</div>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-32 h-32 rounded-full border-8 border-[#a259c6] flex items-center justify-center overflow-hidden mb-4">
                 <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Oliver Wilson" className="w-full h-full object-cover" />
               </div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>Oliver Wilson</div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>CONTENT CREATOR</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>{t('teamMember3Name')}</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>{t('teamMember3Role')}</div>
             </div>
             {/* Row 2 */}
             <div className="flex flex-col items-center">
               <div className="w-32 h-32 rounded-full border-8 border-[#a259c6] flex items-center justify-center overflow-hidden mb-4">
                 <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Beatrice Dubois" className="w-full h-full object-cover" />
               </div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>Beatrice Dubois</div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>GRAPHICS DESIGNER</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>{t('teamMember4Name')}</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>{t('teamMember4Role')}</div>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-32 h-32 rounded-full border-8 border-[#a259c6] flex items-center justify-center overflow-hidden mb-4">
                 <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Crystal Jerry" className="w-full h-full object-cover" />
               </div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>Crystal Jerry</div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>CAMPAIGN LEAD</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>{t('teamMember5Name')}</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>{t('teamMember5Role')}</div>
             </div>
             <div className="flex flex-col items-center">
               <div className="w-32 h-32 rounded-full border-8 border-[#a259c6] flex items-center justify-center overflow-hidden mb-4">
                 <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sulema Silva" className="w-full h-full object-cover" />
               </div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>Sulema Silva</div>
-              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>DIGITAL LEADER</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-gray-800`}>{t('teamMember6Name')}</div>
+              <div className={`text-lg ${darkTheme ? 'text-white' : 'text-gray-600'} text-sm text-gray-500 mt-1`}>{t('teamMember6Role')}</div>
             </div>
           </div>
         </div>
@@ -250,19 +253,19 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
           <div className="flex-1 flex flex-col  items-start text-left bg-opacity-90 rounded-3xl shadow-xl">
             <div className="flex items-left mb-4">
               <svg className="w-8 h-8 text-[#a259c6] mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M7.17 6.17A7.003 7.003 0 0 0 2 13c0 1.1.9 2 2 2h3a2 2 0 0 0 2-2V7a1 1 0 0 0-1-1c-.28 0-.53.11-.71.29l-.12.12zM17.17 6.17A7.003 7.003 0 0 0 12 13c0 1.1.9 2 2 2h3a2 2 0 0 0 2-2V7a1 1 0 0 0-1-1c-.28 0-.53.11-.71.29l-.12.12z"/></svg>
-              <span className="text-[#fff] font-bold text-lg">Meet Our</span>
-              <span className="ml-2 bg-[#a259c6] text-white font-extrabold text-2xl px-4 py-2 rounded-xl shadow-lg">CEO</span>
+              <span className="text-[#fff] font-bold text-lg">{t('meetOur')}</span>
+              <span className="ml-2 bg-[#a259c6] text-white font-extrabold text-2xl px-4 py-2 rounded-xl shadow-lg">{t('ceo')}</span>
             </div>
-            <h3 className="text-2xl font-bold text-[#fff] mb-2 text-left">Alexandra Bennett</h3>
-            <p className="text-[#fff] font-semibold mb-2 text-left">Founder & Chief Executive Officer</p>
-            <p className="text-white text-lg mb-2 text-left">Alexandra brings over 15 years of experience in digital marketing, brand strategy, and busines.<br></br>Her vision and passion for innovation have driven our agency to the forefront of the industry.</p>
+            <h3 className="text-2xl font-bold text-[#fff] mb-2 text-left">{t('ceoName')}</h3>
+            <p className="text-[#fff] font-semibold mb-2 text-left">{t('ceoTitle')}</p>
+            <p className="text-white text-lg mb-2 text-left">{t('ceoDescription')}</p>
             <ul className="list-disc pl-5 text-white mb-2 text-left">
-              <li>Expert in multi-channel marketing and growth strategies</li>
-              <li>Featured speaker at top marketing conferences</li>
-              <li>Mentor to young entrepreneurs and startups</li>
-              <li>Believes in data-driven creativity and client success</li>
+              <li>{t('ceoExpertise1')}</li>
+              <li>{t('ceoExpertise2')}</li>
+              <li>{t('ceoExpertise3')}</li>
+              <li>{t('ceoExpertise4')}</li>
             </ul>
-            <p className="text-white text-base mt-2 text-left">"My mission is to empower brands to reach their full potential through innovative digital solutions and<br></br>a relentless focus on results."</p>
+            <p className="text-white text-base mt-2 text-left">{t('ceoQuote')}</p>
           </div>
         </div>
       </section>
@@ -287,8 +290,8 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
           </div>
           {/* Right: Content inside white box with dark purple icons */}
           <div className="flex-1 flex flex-col justify-center items-start md:pr-8">
-              <h2 className={`text-3xl md:text-4xl font-extrabold mb-4 ${darkTheme ? 'text-white' : 'text-[#53295a]'}`}>Why Choose Us</h2>
-              <p className={`mb-8 max-w-md ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Discover what sets us apart: expertise, data-driven results, 24/7 support, and a proven track record of successful website projects. Partner with us for your website's digital growth and online success.</p>
+              <h2 className={`text-3xl md:text-4xl font-extrabold mb-4 ${darkTheme ? 'text-white' : 'text-[#53295a]'}`}>{t('whyChooseUsTitle')}</h2>
+              <p className={`mb-8 max-w-md ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('whyChooseUsDescription')}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
                 {/* All icons in same dark purple (#53295a) */}
                 <div className="flex items-start gap-4">
@@ -296,8 +299,8 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
                   </div>
                   <div>
-                    <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-[#53295a] mb-1`}>Expert Team</h3>
-                    <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Certified professionals with proven website project track records.</p>
+                    <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-[#53295a] mb-1`}>{t('expertTeam')}</h3>
+                    <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('expertTeamDesc')}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -305,8 +308,8 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
                     <svg className="w-6 h-6 text-[#fff]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                   </div>
                   <div>
-                    <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-[#53295a] mb-1`}>Data-Driven</h3>
-                    <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Website results backed by analytics and insights.</p>
+                    <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-[#53295a] mb-1`}>{t('dataDriven')}</h3>
+                    <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('dataDrivenDesc')}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -314,8 +317,8 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" fill="none" /><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2" /></svg>
                   </div>
                   <div>
-                    <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-[#53295a] mb-1`}>24/7 Support</h3>
-                    <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Round-the-clock website assistance for your success.</p>
+                    <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-[#53295a] mb-1`}>{t('support247')}</h3>
+                    <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('support247Desc')}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -323,8 +326,8 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" strokeWidth="2" fill="none" /><path strokeLinecap="round" strokeLinejoin="round" d="M8 17v-6a4 4 0 018 0v6" /></svg>
                   </div>
                   <div>
-                    <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-[#53295a] mb-1`}>Proven Results</h3>
-                    <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Proven track record of successful campaigns.</p>
+                    <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-semibold text-[#53295a] mb-1`}>{t('provenResults')}</h3>
+                    <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('provenResultsDesc')}</p>
                   </div>
                 </div>
               </div>
@@ -335,7 +338,7 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
       {/* Trends  Tips Corner Section (inlined) */}
   <section className="w-full py-20 flex flex-col items-center" style={{ background: '#BF77F6' }} data-aos="fade-up">
         <div className="w-full max-w-4xl mx-auto rounded-3xl shadow-xl bg-white p-8 md:p-12 flex flex-col items-center">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#a259c6] mb-6 text-center">Trends & Tips Corner</h2>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#a259c6] mb-6 text-center">{t('trendsTipsCorner')}</h2>
           <TrendsTips />
         </div>
       </section>
@@ -354,12 +357,12 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
           {/* Right: Content */}
           <div className="flex-1 flex flex-col justify-center items-start min-h-80" data-aos="fade-right">
             <h2 className="text-4xl font-extrabold mb-4">
-              <span className={darkTheme ? 'text-white' : 'text-[#222]'}>Digital </span>
-              <span className="text-[#a259c6]">Marketing</span>
-              <span className={darkTheme ? 'text-white ml-2' : 'text-[#222] ml-2'}>Insights</span>
+              <span className={darkTheme ? 'text-white' : 'text-[#222]'}>{t('digital')} </span>
+              <span className="text-[#a259c6]">{t('marketing')}</span>
+              <span className={darkTheme ? 'text-white ml-2' : 'text-[#222] ml-2'}>{t('insights')}</span>
             </h2>
             <p className={`mb-8 max-w-xl ${darkTheme ? 'text-white' : 'text-gray-700'}`}>
-              Discover the latest trends, research, and expert insights in digital marketing. Our comprehensive analysis helps you make informed decisions to grow your brand, reach your audience, and maximize ROI in the digital era.
+              {t('insightsDescription')}
             </p>
             <div className="flex flex-col gap-6 mb-8 w-full">
               <div className="flex items-start gap-4">
@@ -367,8 +370,8 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
                   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
                 </div>
                 <div>
-                  <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-bold text-[#53295a] mb-1`}>Data-Driven Strategies</h3>
-                  <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>All our recommendations are backed by analytics, industry research, and proven digital methodologies.</p>
+                  <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-bold text-[#53295a] mb-1`}>{t('dataDrivenStrategies')}</h3>
+                  <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('dataDrivenStrategiesDesc')}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -376,8 +379,8 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
                   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                 </div>
                 <div>
-                  <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-bold text-[#53295a] mb-1`}>Personalized Campaigns</h3>
-                  <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Tailored marketing strategies that adapt to your unique business goals and audience.</p>
+                  <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-bold text-[#53295a] mb-1`}>{t('personalizedCampaigns')}</h3>
+                  <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('personalizedCampaignsDesc')}</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -385,8 +388,8 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
                   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4V6a4 4 0 00-8 0v4m8 0a4 4 0 01-8 0" /></svg>
                 </div>
                 <div>
-                  <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-bold text-[#53295a] mb-1`}>Community & Support</h3>
-                  <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>Join a supportive network of marketers and get expert help on your digital journey.</p>
+                  <h3 className={`${darkTheme ? 'text-white' : 'text-gray-600'} font-bold text-[#53295a] mb-1`}>{t('communitySupport')}</h3>
+                  <p className={`text-sm ${darkTheme ? 'text-white' : 'text-gray-600'}`}>{t('communitySupportDesc')}</p>
                 </div>
               </div>
             </div>
@@ -394,7 +397,7 @@ const Home2 = ({ darkTheme, setDarkTheme }) => {
               className="mt-2 px-6 py-3 rounded bg-[#a259c6] text-white font-semibold shadow hover:bg-[#7b3fa2] transition"
               onClick={() => navigate('/blog')}
             >
-              Explore Insights
+              {t('exploreInsights')}
             </button>
           </div>
       </section>
